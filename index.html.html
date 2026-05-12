@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>כל מה שצריך לביטוח שלך | bit-insurance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { direction: rtl; font-family: 'Heebo', sans-serif; background: #fff; color: #1a1a1a; }
+    :root { --blue: #1B3A6B; --blue-dark: #122850; --gold: #C9A84C; --gold-light: #F5EDD4; }
+
+    .hero { background: var(--blue); padding: 44px 24px 60px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; left: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(201,168,76,0.08); }
+    .hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 40px; background: #fff; clip-path: ellipse(55% 100% at 50% 100%); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4); border-radius: 8px; padding: 8px 18px; margin-bottom: 22px; color: var(--gold); font-size: 14px; font-weight: 600; position: relative; }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+    .hero h1 { font-family: 'Frank Ruhl Libre', serif; font-size: 38px; font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 14px; position: relative; }
+    .hero h1 .hl { color: var(--gold); }
+    .hero-match { display: inline-block; background: var(--gold); color: var(--blue-dark); font-size: 16px; font-weight: 700; padding: 9px 22px; border-radius: 8px; margin-bottom: 18px; position: relative; }
+    .hero p { font-size: 16px; color: rgba(255,255,255,0.8); line-height: 1.65; max-width: 460px; margin: 0 auto 30px; position: relative; }
+    .cta-wrap { display: flex; flex-direction: column; align-items: center; gap: 11px; position: relative; }
+    .btn-call { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--blue-dark); font-family: 'Heebo', sans-serif; font-size: 21px; font-weight: 700; padding: 16px 46px; border-radius: 50px; text-decoration: none; box-shadow: 0 6px 28px rgba(201,168,76,0.35); transition: transform 0.15s; }
+    .btn-call:hover { transform: translateY(-2px); }
+    .btn-call svg { width: 22px; height: 22px; fill: var(--blue-dark); }
+    .btn-form { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 15px; font-weight: 500; padding: 10px 24px; border-radius: 50px; cursor: pointer; font-family: 'Heebo', sans-serif; transition: background 0.15s; }
+    .btn-form:hover { background: rgba(255,255,255,0.2); }
+    .hero-sub { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+    .trust-bar { background: var(--gold-light); border-bottom: 1px solid #e8d9a8; padding: 16px 24px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .ti { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--blue); }
+    .ti-dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+    .sec { padding: 48px 24px; max-width: 680px; margin: 0 auto; }
+    .sec-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+    .sec-title { font-family: 'Frank Ruhl Libre', serif; font-size: 26px; font-weight: 700; color: var(--blue); line-height: 1.3; margin-bottom: 24px; }
+
+    .savings-box { background: var(--gold-light); border: 2px solid var(--gold); border-radius: 14px; padding: 24px; margin-bottom: 28px; text-align: center; }
+    .savings-box .big { font-family: 'Frank Ruhl Libre', serif; font-size: 36px; font-weight: 900; color: var(--blue); line-height: 1; }
+    .savings-box .small { font-size: 15px; color: #555; margin-top: 6px; }
+
+    .prob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .prob-card { border: 1.5px solid #dde5f0; border-radius: 12px; padding: 18px 14px; text-align: center; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.15s; }
+    .prob-card:hover { border-color: var(--gold); background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(27,58,107,0.12); }
+    .prob-card.active { border-color: var(--blue); background: #edf1f8; }
+    .prob-icon { font-size: 28px; margin-bottom: 9px; }
+    .prob-card h3 { font-size: 14px; font-weight: 700; color: var(--blue); margin-bottom: 5px; }
+    .prob-card p { font-size: 12px; color: #666; line-height: 1.5; }
+    .prob-card .card-hint { font-size: 11px; color: var(--gold); font-weight: 600; margin-top: 8px; display: none; }
+    .prob-card:hover .card-hint { display: block; }
+
+    .how-sec { background: var(--blue-dark); padding: 52px 24px; }
+    .how-inner { max-width: 680px; margin: 0 auto; }
+    .how-sec .sec-label { color: var(--gold); }
+    .how-sec .sec-title { color: #fff; margin-bottom: 32px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 36px; }
+    .step { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 22px 16px; text-align: center; }
+    .step-n { width: 38px; height: 38px; background: var(--gold); color: var(--blue-dark); font-weight: 700; font-size: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 13px; }
+    .step h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: rgba(255,255,255,0.62); line-height: 1.55; }
+    .how-cta { text-align: center; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--blue-dark); font-family: 'Heebo',sans-serif; font-size: 18px; font-weight: 700; padding: 15px 42px; border-radius: 50px; text-decoration: none; transition: opacity 0.15s, transform 0.15s; }
+    .btn-gold:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .form-sec { background: var(--gold-light); padding: 52px 24px; }
+    .form-inner { max-width: 580px; margin: 0 auto; }
+    .form-sec .sec-label { color: var(--blue); }
+    .form-sec .sec-title { color: var(--blue); margin-bottom: 8px; }
+    .form-sub { font-size: 15px; color: #555; margin-bottom: 28px; line-height: 1.6; }
+    .wizard { background: #fff; border-radius: 16px; border: 1.5px solid #e8d9a8; overflow: hidden; }
+    .progress-bar { height: 5px; background: #e8d9a8; }
+    .progress-fill { height: 100%; background: var(--gold); transition: width 0.4s ease; }
+    .step-header { padding: 20px 24px 0; }
+    .step-indicator { font-size: 12px; color: #888; font-weight: 500; }
+    .step-body { padding: 20px 24px 28px; }
+    .step-question { font-family: 'Frank Ruhl Libre', serif; font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 18px; line-height: 1.3; }
+    .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .topic-btn { background: #fff; border: 1.5px solid #dde5f0; border-radius: 10px; padding: 14px 12px; text-align: center; cursor: pointer; transition: border-color 0.15s, background 0.15s; font-family: 'Heebo', sans-serif; }
+    .topic-btn:hover { border-color: var(--gold); background: var(--gold-light); }
+    .topic-btn.selected { border-color: var(--blue); background: #edf1f8; }
+    .topic-btn .t-icon { font-size: 26px; margin-bottom: 6px; }
+    .topic-btn .t-label { font-size: 14px; font-weight: 700; color: var(--blue); display: block; }
+    .topic-btn .t-sub { font-size: 12px; color: #888; display: block; margin-top: 2px; }
+    .field-group { display: flex; flex-direction: column; gap: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--blue); display: block; margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 11px 14px; border: 1.5px solid #dde5f0; border-radius: 8px; font-family: 'Heebo', sans-serif; font-size: 15px; color: #1a1a1a; background: #fff; transition: border-color 0.15s; appearance: none; -webkit-appearance: none; }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--blue); }
+    .field input::placeholder { color: #bbb; }
+    .privacy-note { font-size: 12px; color: #999; margin-top: 10px; text-align: center; }
+    .btn-submit { width: 100%; background: var(--blue); color: #fff; font-family: 'Heebo', sans-serif; font-size: 18px; font-weight: 700; padding: 15px; border: none; border-radius: 10px; cursor: pointer; margin-top: 18px; transition: opacity 0.15s; }
+    .btn-submit:hover { opacity: 0.88; }
+    .btn-back { background: none; border: none; color: #888; font-size: 13px; cursor: pointer; margin-top: 10px; font-family: 'Heebo', sans-serif; text-decoration: underline; display: block; }
+    .success-screen { padding: 40px 24px; text-align: center; display: none; }
+    .success-icon { font-size: 52px; margin-bottom: 16px; }
+    .success-screen h3 { font-family: 'Frank Ruhl Libre', serif; font-size: 24px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+    .success-screen p { font-size: 15px; color: #555; line-height: 1.6; }
+    .wiz-step { display: none; }
+    .wiz-step.active { display: block; }
+
+    .test-sec { background: #f8f5f0; padding: 48px 24px; }
+    .test-inner { max-width: 680px; margin: 0 auto; }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 24px; }
+    .test-card { background: #fff; border: 1px solid #e8d9a8; border-radius: 12px; padding: 20px; }
+    .stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; letter-spacing: 2px; }
+    .test-card p { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 12px; }
+    .test-name { font-size: 13px; font-weight: 700; color: var(--blue); }
+    .test-detail { font-size: 12px; color: #999; }
+
+    .final { background: var(--blue); padding: 52px 24px; text-align: center; position: relative; overflow: hidden; }
+    .final::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(201,168,76,0.1); }
+    .final h2 { font-family: 'Frank Ruhl Libre', serif; font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 8px; position: relative; }
+    .final h2 span { color: var(--gold); }
+    .final p { font-size: 15px; color: rgba(255,255,255,0.75); margin-bottom: 28px; position: relative; }
+
+    .footer-full { background: var(--blue-dark); padding: 28px 24px 16px; }
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links a { color: rgba(255,255,255,0.55); font-size: 13px; text-decoration: underline; cursor: pointer; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { text-align: center; font-size: 12px; color: rgba(255,255,255,0.35); }
+
+    .float-call { position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 58px; height: 58px; background: var(--gold); color: var(--blue-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(201,168,76,0.5); text-decoration: none; animation: pulse 2s infinite; }
+    .float-call svg { width: 26px; height: 26px; fill: var(--blue-dark); }
+    @keyframes pulse { 0%,100% { box-shadow: 0 4px 20px rgba(201,168,76,0.5); } 50% { box-shadow: 0 4px 30px rgba(201,168,76,0.8); } }
+
+    .access-btn { position: fixed; bottom: 24px; left: 24px; z-index: 999; width: 52px; height: 52px; background: var(--blue); color: #fff; border: none; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; }
+    .access-panel { display: none; position: fixed; bottom: 86px; left: 24px; z-index: 998; background: #fff; border: 1.5px solid #dde5f0; border-radius: 14px; padding: 18px 16px; width: 220px; box-shadow: 0 8px 28px rgba(0,0,0,0.15); direction: rtl; }
+    .access-panel.open { display: block; }
+    .access-panel h4 { font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 12px; }
+    .access-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; color: #444; }
+    .access-toggle { display: flex; gap: 6px; }
+    .access-toggle button { background: #eee; color: #333; border: none; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: 'Heebo', sans-serif; }
+    .access-action { background: var(--blue); color: #fff; border: none; border-radius: 6px; padding: 4px 12px; font-size: 12px; cursor: pointer; font-family: 'Heebo', sans-serif; }
+    .access-action.active { background: #c0392b; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 16px; max-width: 560px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 32px 28px; direction: rtl; position: relative; }
+    .modal-box h2 { font-family: 'Frank Ruhl Libre', serif; font-size: 22px; color: var(--blue); margin-bottom: 16px; }
+    .modal-box p { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 12px; }
+    .modal-box h3 { font-size: 15px; font-weight: 700; color: var(--blue); margin: 18px 0 6px; }
+    .modal-close { position: absolute; top: 16px; left: 20px; background: none; border: none; font-size: 22px; cursor: pointer; color: #888; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    .hero h1 { animation: fadeUp 0.5s ease both; }
+    .hero-match { animation: fadeUp 0.5s 0.1s ease both; }
+    .hero p { animation: fadeUp 0.5s 0.18s ease both; }
+    .cta-wrap { animation: fadeUp 0.5s 0.28s ease both; }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 28px; }
+      .prob-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-bar { gap: 12px; }
+    }
+  </style>
+</head>
+<body id="lp-root">
+
+  <div class="hero">
+    <div class="hero-badge"><div class="dot"></div>צריך שירות ביטוחי מלא?</div>
+    <h1>כל מה שצריך <span class="hl">לביטוח שלך</span></h1>
+    <div class="hero-match">מבוטח יקר — התקשר עכשיו בשיחה קצרה וללא המתנה</div>
+    <p>ביטוח בריאות, ביטוח חיים, פנסיה וגמל —<br>בדיקה מקצועית חינם שתגלה לך אם אפשר לחסוך</p>
+    <div class="cta-wrap">
+      <a href="tel:0733746211" class="btn-call">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        073-374-6211
+      </a>
+      <button class="btn-form" onclick="scrollToForm()">✍️ מלא טופס ונחזור אליך</button>
+      <p class="hero-sub">ללא המתנה ארוכה · מענה אנושי ישיר · ללא התחייבות</p>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <div class="ti"><div class="ti-dot"></div>סוכן ביטוח מורשה</div>
+    <div class="ti"><div class="ti-dot"></div>10+ שנות ניסיון</div>
+    <div class="ti"><div class="ti-dot"></div>ביטוח בריאות</div>
+    <div class="ti"><div class="ti-dot"></div>פנסיה וגמל</div>
+    <div class="ti"><div class="ti-dot"></div>בדיקה חינם</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">כמה אפשר לחסוך?</div>
+    <div class="sec-title">לקוחות שלנו חוסכים בממוצע</div>
+    <div class="savings-box">
+      <div class="big">חיסכון של עד מאות שקלים בחודש</div>
+      <div class="small">על אותם כיסויים בדיוק — לפעמים אפילו טובים יותר</div>
+    </div>
+    <div class="sec-label" style="margin-top:36px;">מה מביא אנשים לפנות אלינו?</div>
+    <div class="sec-title" style="font-size:22px;">נשמח לעזור בכל עניין</div>
+    <div class="prob-grid">
+      <div class="prob-card" onclick="chooseTopicAndScroll('ביטוח בריאות')"><div class="prob-icon">📋</div><h3>הצעת מחיר</h3><p>רוצה להשוות ולראות מה קיים בשוק עבור הביטוח שלך</p><div class="card-hint">לחץ לפנייה מהירה ←</div></div>
+      <div class="prob-card" onclick="chooseTopicAndScroll('ביטוח בריאות')"><div class="prob-icon">🔍</div><h3>בדיקת פוליסה</h3><p>לא בטוח מה כלול בפוליסה ורוצה להבין בדיוק מה יש לך</p><div class="card-hint">לחץ לפנייה מהירה ←</div></div>
+      <div class="prob-card" onclick="chooseTopicAndScroll('ביטוח בריאות')"><div class="prob-icon">💰</div><h3>חיסכון בפרמיה</h3><p>רוצה לבדוק אם אפשר לקבל תנאים טובים יותר במחיר זול יותר</p><div class="card-hint">לחץ לפנייה מהירה ←</div></div>
+      <div class="prob-card" onclick="chooseTopicAndScroll('ייעוץ אישי')"><div class="prob-icon">🤝</div><h3>ייעוץ אישי</h3><p>מחפש מענה מקצועי שיתאים בדיוק לצרכים ולמצב האישי שלך</p><div class="card-hint">לחץ לפנייה מהירה ←</div></div>
+      <div class="prob-card" onclick="chooseTopicAndScroll('ביטול פוליסה')"><div class="prob-icon">❌</div><h3>ביטול פוליסה</h3><p>רוצה לבטל פוליסה קיימת ולא יודע מאיפה מתחילים ומה הצעדים</p><div class="card-hint">לחץ לפנייה מהירה ←</div></div>
+      <div class="prob-card" onclick="chooseTopicAndScroll('מעבר סוכן')"><div class="prob-icon">🔀</div><h3>מעבר סוכן</h3><p>רוצה להעביר את הפוליסה לסוכן שייתן לך שירות אמיתי וזמין</p><div class="card-hint">לחץ לפנייה מהירה ←</div></div>
+    </div>
+  </div>
+
+  <div class="how-sec">
+    <div class="how-inner">
+      <div class="sec-label">בשיחה קצרה וללא המתנה</div>
+      <div class="sec-title">ככה זה עובד</div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3>מתקשר</h3><p>שיחה ישירה עם מומחה — בלי שלוחות, בלי המתנה ארוכה</p></div>
+        <div class="step"><div class="step-n">2</div><h3>בדיקה מקצועית</h3><p>נבדוק את הפוליסה שלך ונגלה כמה תוכל לחסוך</p></div>
+        <div class="step"><div class="step-n">3</div><h3>חוסך כסף</h3><p>מקבל הצעה מותאמת — ומחליט לבד, ללא שום לחץ</p></div>
+      </div>
+      <div class="how-cta">
+        <a href="tel:0733746211" class="btn-gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#122850"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          התקשר עכשיו — ללא המתנה
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-sec" id="form-section">
+    <div class="form-inner">
+      <div class="sec-label">לא רוצה להתקשר עכשיו?</div>
+      <div class="sec-title">השאר פרטים ונחזור אליך</div>
+      <p class="form-sub">מלא את השאלון הקצר ונציג יחזור אליך בהקדם — ללא התחייבות</p>
+      <div class="wizard" id="wizard">
+        <div class="progress-bar"><div class="progress-fill" id="progress" style="width:33%"></div></div>
+
+        <div class="wiz-step active" id="step1">
+          <div class="step-header"><span class="step-indicator">שלב 1 מתוך 3</span></div>
+          <div class="step-body">
+            <div class="step-question">במה תרצה שנעזור לך?</div>
+            <div class="topic-grid">
+              <div class="topic-btn" id="tb-בריאות" onclick="selectTopicAndAdvance(this,'ביטוח בריאות')"><div class="t-icon">🏥</div><span class="t-label">ביטוח בריאות</span><span class="t-sub">בדיקה והשוואה</span></div>
+              <div class="topic-btn" id="tb-חיים" onclick="selectTopicAndAdvance(this,'ביטוח חיים')"><div class="t-icon">🛡️</div><span class="t-label">ביטוח חיים</span><span class="t-sub">כולל למשכנתא</span></div>
+              <div class="topic-btn" id="tb-פנסיה" onclick="selectTopicAndAdvance(this,'פנסיה וגמל')"><div class="t-icon">💼</div><span class="t-label">פנסיה וגמל</span><span class="t-sub">תכנון ובדיקה</span></div>
+              <div class="topic-btn" id="tb-מחלות" onclick="selectTopicAndAdvance(this,'מחלות קשות')"><div class="t-icon">🔒</div><span class="t-label">מחלות קשות</span><span class="t-sub">כיסוי וביטוח</span></div>
+              <div class="topic-btn" id="tb-ביטול" onclick="selectTopicAndAdvance(this,'ביטול פוליסה')"><div class="t-icon">❌</div><span class="t-label">ביטול פוליסה</span><span class="t-sub">ייעוץ וליווי</span></div>
+              <div class="topic-btn" id="tb-מעבר" onclick="selectTopicAndAdvance(this,'מעבר סוכן')"><div class="t-icon">🔀</div><span class="t-label">מעבר סוכן</span><span class="t-sub">פשוט ומהיר</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wiz-step" id="step2">
+          <div class="step-header"><span class="step-indicator">שלב 2 מתוך 3</span></div>
+          <div class="step-body">
+            <div class="step-question">כמה פרטים קטנים</div>
+            <div class="field-group">
+              <div class="field-row">
+                <div class="field"><label>שם פרטי *</label><input type="text" id="fname" placeholder="ישראל" /></div>
+                <div class="field"><label>שם משפחה *</label><input type="text" id="lname" placeholder="ישראלי" /></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label>גיל *</label><input type="number" id="age" placeholder="35" min="18" max="99" /></div>
+                <div class="field"><label>מין</label><select id="gender"><option value="">בחר...</option><option>זכר</option><option>נקבה</option></select></div>
+              </div>
+              <div class="field"><label>מספר תעודת זהות *</label><input type="text" id="idnum" placeholder="123456789" maxlength="9" /></div>
+            </div>
+            <button class="btn-back" onclick="goStep(1)">← חזרה לבחירת נושא</button>
+          </div>
+        </div>
+
+        <div class="wiz-step" id="step3">
+          <div class="step-header"><span class="step-indicator">שלב 3 מתוך 3</span></div>
+          <div class="step-body">
+            <div class="step-question">איך לחזור אליך?</div>
+            <div class="field-group">
+              <div class="field"><label>טלפון נייד *</label><input type="tel" id="phone" placeholder="050-0000000" /></div>
+              <div class="field"><label>אימייל (אופציונלי)</label><input type="email" id="email" placeholder="israel@gmail.com" /></div>
+              <div class="field"><label>מתי נוח לך שנחזור?</label>
+                <select id="timing"><option value="">בחר שעה מועדפת</option><option>בוקר (09:00–12:00)</option><option>צהריים (12:00–15:00)</option><option>אחר הצהריים (15:00–18:00)</option><option>ערב (18:00–20:00)</option></select>
+              </div>
+            </div>
+            <p class="privacy-note">הפרטים שלך מוגנים ולא יועברו לצד שלישי כלשהו</p>
+            <button class="btn-submit" onclick="submitForm()">שלח — ואני אחזור אליך בהקדם</button>
+            <button class="btn-back" onclick="goStep(2)">← חזרה</button>
+          </div>
+        </div>
+
+        <div class="success-screen" id="success">
+          <div class="success-icon">✅</div>
+          <h3>תודה! קיבלנו את הפרטים שלך</h3>
+          <p>נציג יחזור אליך בהקדם האפשרי.<br>אם תרצה מענה מיידי — תמיד אפשר להתקשר: <strong>073-374-6211</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="test-sec">
+    <div class="test-inner">
+      <div class="sec-label">לקוחות מספרים</div>
+      <div class="sec-title" style="font-size:22px;">גם הם חיפשו הצעה לביטוח בריאות</div>
+      <div class="test-grid">
+        <div class="test-card"><div class="stars">★★★★★</div><p>רציתי לבדוק אפשרויות לביטוח הבריאות שלי. יצאתי עם פוליסה טובה יותר וחסכתי יפה בחודש.</p><div class="test-name">דני מ.</div><div class="test-detail">לקוח, ביטוח בריאות</div></div>
+        <div class="test-card"><div class="stars">★★★★★</div><p>קיבלתי מענה מיידי, הסבר מפורט על הפוליסה, ובסוף גם חסכתי כמה מאות שקל בחודש.</p><div class="test-name">אייל ר.</div><div class="test-detail">לקוח, ביטוח חיים</div></div>
+        <div class="test-card"><div class="stars">★★★★★</div><p>חיפשתי הצעה לביטוח בריאות. קיבלתי הסבר מלא, שקיפות מלאה — ובלי לחץ בכלל.</p><div class="test-name">שירה כ.</div><div class="test-detail">לקוחה, ביטוח בריאות</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final">
+    <h2>גלה כמה תוכל לחסוך —<br><span>בשיחה קצרה וללא המתנה</span></h2>
+    <p>ביטוח בריאות · ביטוח חיים · פנסיה וגמל</p>
+    <a href="tel:0733746211" class="btn-call">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      073-374-6211
+    </a>
+    <p style="margin-top:10px; font-size:12px; color:rgba(255,255,255,0.45);">ללא התחייבות · ללא עלות · מענה ישיר</p>
+  </div>
+
+  <div class="footer-full">
+    <div class="footer-links">
+      <a onclick="openModal('terms')">תנאי שימוש</a>
+      <a onclick="openModal('privacy')">מדיניות פרטיות</a>
+      <a onclick="openModal('accessibility')">הצהרת נגישות</a>
+    </div>
+    <div class="footer-copy">© 2025 bit-insurance.co.il · סוכן ביטוח מורשה · כל הזכויות שמורות</div>
+  </div>
+
+  <!-- כפתור חיוג צף - ימין -->
+  <a href="tel:0733746211" class="float-call" aria-label="התקשר עכשיו">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+  </a>
+
+  <!-- כפתור נגישות צף - שמאל -->
+  <button class="access-btn" onclick="toggleAccess()" aria-label="תפריט נגישות">♿</button>
+  <div class="access-panel" id="access-panel">
+    <h4>⚙️ הגדרות נגישות</h4>
+    <div class="access-row"><span>גודל טקסט</span><div class="access-toggle"><button onclick="changeFontSize(-1)">A-</button><button onclick="changeFontSize(0)">איפוס</button><button onclick="changeFontSize(1)">A+</button></div></div>
+    <div class="access-row"><span>ניגודיות גבוהה</span><button class="access-action" id="contrast-btn" onclick="toggleContrast()">הפעל</button></div>
+    <div class="access-row"><span>קישורים מודגשים</span><button class="access-action" id="links-btn" onclick="toggleLinks()">הפעל</button></div>
+  </div>
+
+  <!-- מודלים -->
+  <div class="modal-overlay" id="modal-terms">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('terms')">✕</button>
+      <h2>תנאי שימוש</h2>
+      <p style="background:#fff8e6; border:1px solid #e8d9a8; border-radius:8px; padding:14px; font-weight:600; color:#5a4000; line-height:1.7;">
+        ⚠️ גילוי נאות: אתר זה מופעל על ידי סוכן ביטוח מורשה. אנו מורשים לשווק את מוצרי חברות הביטוח, אך איננו החברה המבטחת עצמה. החברה המבטחת היא החברה שתפיק את הפוליסה בפועל.
+      </p>
+      <h3>1. כללי</h3>
+      <p>האתר מופעל על ידי סוכן ביטוח מורשה בישראל. המידע המוצג באתר הינו למטרות מידע כללי בלבד ואינו מהווה ייעוץ פיננסי, משפטי או ביטוחי מחייב.</p>
+      <h3>2. השירותים</h3>
+      <p>האתר מאפשר יצירת קשר עם סוכן הביטוח לצורך קבלת מידע, השוואת פוליסות וקבלת הצעות מחיר. אין בשימוש באתר כדי לחייב את הגולש לרכישת מוצר כלשהו.</p>
+      <h3>3. מסירת פרטים</h3>
+      <p>הפרטים שתמסור דרך האתר ישמשו ליצירת קשר בלבד ולא יועברו לצד שלישי ללא הסכמתך המפורשת.</p>
+      <h3>4. קניין רוחני</h3>
+      <p>כל התכנים באתר הינם רכושו של בעל האתר. אין להעתיק או לעשות בהם שימוש ללא אישור מראש ובכתב.</p>
+      <h3>5. שינויים</h3>
+      <p>בעל האתר שומר לעצמו את הזכות לשנות את תנאי השימוש בכל עת.</p>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal-privacy">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('privacy')">✕</button>
+      <h2>מדיניות פרטיות</h2>
+      <p>אנו מכבדים את פרטיותך ומחויבים להגן על המידע האישי שלך בהתאם לחוק הגנת הפרטיות, תשמ"א–1981.</p>
+      <h3>1. איזה מידע אנו אוספים</h3>
+      <p>שם, טלפון, אימייל, גיל, תעודת זהות ונושא הפנייה — לצורך מתן שירות בלבד.</p>
+      <h3>2. כיצד אנו משתמשים במידע</h3>
+      <p>המידע ישמש ליצירת קשר ולמתן הצעות ביטוח מותאמות. לא נמכור את פרטיך לצדדים שלישיים.</p>
+      <h3>3. אבטחת מידע</h3>
+      <p>אנו נוקטים אמצעי אבטחה סבירים להגנה על המידע האישי שלך.</p>
+      <h3>4. זכות עיון ומחיקה</h3>
+      <p>בכל עת תוכל לפנות אלינו בבקשה לעיין, לתקן או למחוק את המידע שנמסר.</p>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal-accessibility">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('accessibility')">✕</button>
+      <h2>הצהרת נגישות</h2>
+      <p>bit-insurance.co.il מחויב להנגיש את שירותיו לכלל האוכלוסייה בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות.</p>
+      <h3>התאמות הנגישות באתר</h3>
+      <p>האתר תומך בשינוי גודל גופן, ניגודיות גבוהה והדגשת קישורים דרך תפריט הנגישות.</p>
+      <h3>פנייה בנושא נגישות</h3>
+      <p>נתקלת בבעיה? צור קשר: <strong>073-374-6211</strong></p>
+    </div>
+  </div>
+
+  <script>
+    var selectedTopic = '';
+
+    function scrollToForm() {
+      document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function chooseTopicAndScroll(topic) {
+      document.querySelectorAll('.prob-card').forEach(function(c){ c.classList.remove('active'); });
+      event.currentTarget.classList.add('active');
+      var map = {'ביטוח בריאות':'tb-בריאות','ביטוח חיים':'tb-חיים','פנסיה וגמל':'tb-פנסיה','מחלות קשות':'tb-מחלות','ביטול פוליסה':'tb-ביטול','מעבר סוכן':'tb-מעבר','ייעוץ אישי':'tb-בריאות'};
+      var btn = document.getElementById(map[topic]);
+      if (btn) { document.querySelectorAll('.topic-btn').forEach(function(b){ b.classList.remove('selected'); }); btn.classList.add('selected'); selectedTopic = topic; }
+      setTimeout(function(){ document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' }); }, 100);
+    }
+
+    function selectTopicAndAdvance(el, topic) {
+      document.querySelectorAll('.topic-btn').forEach(function(b){ b.classList.remove('selected'); });
+      el.classList.add('selected');
+      selectedTopic = topic;
+      setTimeout(function(){ goStep(2); }, 200);
+    }
+
+    function goStep(n) {
+      document.querySelectorAll('.wiz-step').forEach(function(s){ s.classList.remove('active'); });
+      document.getElementById('step' + n).classList.add('active');
+      document.getElementById('progress').style.width = (n===1?33:n===2?66:100) + '%';
+    }
+
+    function submitForm() {
+      var phone = document.getElementById('phone').value;
+      var fname = document.getElementById('fname').value;
+      if (!phone || !fname) { alert('נא למלא לפחות שם ומספר טלפון'); return; }
+      document.querySelectorAll('.wiz-step').forEach(function(s){ s.style.display='none'; });
+      document.getElementById('progress').style.width = '100%';
+      document.getElementById('success').style.display = 'block';
+    }
+
+    var accessOpen = false, fontSize = 0, highContrast = false, boldLinks = false;
+    function toggleAccess() { accessOpen = !accessOpen; document.getElementById('access-panel').classList.toggle('open', accessOpen); }
+    function changeFontSize(dir) {
+      if (dir === 0) { fontSize = 0; document.body.style.fontSize = ''; return; }
+      fontSize = Math.max(-2, Math.min(4, fontSize + dir));
+      document.body.style.fontSize = (100 + fontSize * 10) + '%';
+    }
+    function toggleContrast() {
+      highContrast = !highContrast;
+      document.body.style.filter = highContrast ? 'contrast(1.5)' : '';
+      document.getElementById('contrast-btn').textContent = highContrast ? 'כבה' : 'הפעל';
+      document.getElementById('contrast-btn').classList.toggle('active', highContrast);
+    }
+    function toggleLinks() {
+      boldLinks = !boldLinks;
+      document.querySelectorAll('a').forEach(function(l){ l.style.fontWeight = boldLinks ? '900' : ''; l.style.textDecoration = boldLinks ? 'underline' : ''; });
+      document.getElementById('links-btn').textContent = boldLinks ? 'כבה' : 'הפעל';
+      document.getElementById('links-btn').classList.toggle('active', boldLinks);
+    }
+    function openModal(id) { document.getElementById('modal-' + id).classList.add('open'); }
+    function closeModal(id) { document.getElementById('modal-' + id).classList.remove('open'); }
+    document.querySelectorAll('.modal-overlay').forEach(function(m) {
+      m.addEventListener('click', function(e) { if (e.target === m) m.classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>
